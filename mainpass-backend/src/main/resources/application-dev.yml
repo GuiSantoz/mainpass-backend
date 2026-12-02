@@ -1,9 +1,8 @@
-# Perfil de desenvolvimento: alem das migrations oficiais, carrega os dados de exemplo (db/dev).
+# Use exclusivamente com um banco de desenvolvimento.
 spring:
   flyway:
     locations: classpath:db/migration,classpath:db/dev
-
 logging:
   level:
-    br.edu.acesso: DEBUG
+    br.mainpass.acesso: DEBUG
     org.springframework.security: INFO

@@ -1,28 +1,20 @@
 spring:
   application:
     name: acesso-qrcode
-
   profiles:
-    active: ${SPRING_PROFILES_ACTIVE:dev}
-
+    active: ${SPRING_PROFILES_ACTIVE:prod}
   datasource:
     url: ${DB_URL:jdbc:mysql://localhost:3306/acesso_qrcode?useSSL=false&allowPublicKeyRetrieval=true}
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:031299}
-
-mainpass:
-  convite:
-    token-secret: ${MAINPASS_CONVITE_TOKEN_SECRET:troque-essa-chave-secreta-em-producao-por-uma-bem-longa-e-aleatoria}
-
+    username: ${DB_USER:${DB_USERNAME:acesso}}
+    password: ${DB_PASSWORD}
   jpa:
     hibernate:
-      ddl-auto: validate        # o schema e responsabilidade do Flyway
+      ddl-auto: validate
     open-in-view: false
     properties:
       hibernate:
         jdbc:
           time_zone: UTC
-
   flyway:
     enabled: true
     locations: classpath:db/migration
@@ -36,12 +28,23 @@ management:
       exposure:
         include: health,info
 
+mainpass:
+  convite:
+    token-secret: ${MAINPASS_CONVITE_TOKEN_SECRET}
+  seed:
+    porteiro:
+      enabled: ${PORTEIRO_SEED_ENABLED:false}
+      email: ${PORTEIRO_EMAIL:}
+      cpf: ${PORTEIRO_CPF:}
+      senha: ${PORTEIRO_SENHA:}
+      nome: ${PORTEIRO_NOME:Portaria MainPass}
+      telefone: ${PORTEIRO_TELEFONE:}
+
 app:
   jwt:
-    # minimo 32 caracteres. Fora do desenvolvimento, defina via variavel de ambiente
-    secret: ${JWT_SECRET:troque-este-segredo-de-desenvolvimento-com-mais-de-32-caracteres}
+    secret: ${JWT_SECRET}
     expiration-minutes: ${JWT_EXPIRATION_MINUTES:60}
   qrcode:
     expiration-minutes: ${QRCODE_EXPIRATION_MINUTES:15}
   cors:
-    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173,http://localhost:4173}

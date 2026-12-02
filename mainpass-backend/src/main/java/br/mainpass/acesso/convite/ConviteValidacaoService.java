@@ -1,30 +1,18 @@
 package br.mainpass.acesso.convite;
 
+import br.mainpass.acesso.ambiente.Ambiente;
+import br.mainpass.acesso.ambiente.AmbienteRepository;
 import br.mainpass.acesso.usuario.Usuario;
 import java.time.Instant;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Regra de validacao de QR Code de CONVITE na portaria. Chamado pelo fluxo existente de
- * POST /api/acessos/validar quando o token tiver o formato de convite (veja PATCHES.md).
- *
- * Em caso de sucesso consome um uso, na mesma transacao e com a linha travada, e devolve o
- * convidado para o fluxo existente gravar o RegistroAcesso em nome dele (e assim alimentar
- * GET /api/convidado/entradas). Recusas NAO lancam excecao: sao um resultado normal.
- */
 @Service
 public class ConviteValidacaoService {
-
     public enum Motivo {
-        TOKEN_INVALIDO,
-        PENDENTE_APROVACAO,
-        RECUSADO,
-        CANCELADO,
-        JA_UTILIZADO,
-        EXPIRADO,
-        AINDA_NAO_VALIDO,
-        AMBIENTE_NAO_AUTORIZADO
+        TOKEN_INVALIDO, PENDENTE_APROVACAO, RECUSADO, CANCELADO,
+        JA_UTILIZADO, EXPIRADO, AINDA_NAO_VALIDO, AMBIENTE_NAO_AUTORIZADO,
+        AMBIENTE_INATIVO, USUARIO_INATIVO
     }
 
     public record Resultado(boolean permitido, Motivo motivo, Convite convite, Usuario convidado) {
@@ -35,13 +23,15 @@ public class ConviteValidacaoService {
 
     private final ConviteRepository convites;
     private final ConviteTokenService tokens;
+    private final AmbienteRepository ambientes;
 
-    public ConviteValidacaoService(ConviteRepository convites, ConviteTokenService tokens) {
+    public ConviteValidacaoService(ConviteRepository convites, ConviteTokenService tokens,
+                                   AmbienteRepository ambientes) {
         this.convites = convites;
         this.tokens = tokens;
+        this.ambientes = ambientes;
     }
 
-    /** O token e de convite? (permite ao fluxo existente decidir qual validador chamar). */
     public boolean ehTokenDeConvite(String token) {
         return token != null && token.trim().startsWith("MPC.");
     }
@@ -49,27 +39,33 @@ public class ConviteValidacaoService {
     @Transactional
     public Resultado validar(String token, Long ambienteId) {
         var id = tokens.verificar(token);
-        if (id.isEmpty()) {
-            return Resultado.negado(Motivo.TOKEN_INVALIDO, null);
-        }
-        Convite c = convites.findByIdForUpdate(id.get()).orElse(null);
-        if (c == null) {
-            return Resultado.negado(Motivo.TOKEN_INVALIDO, null);
-        }
+        if (id.isEmpty()) return Resultado.negado(Motivo.TOKEN_INVALIDO, null);
+        Convite convite = convites.findByIdForUpdate(id.get()).orElse(null);
+        if (convite == null) return Resultado.negado(Motivo.TOKEN_INVALIDO, null);
 
         Instant agora = Instant.now();
-        // Convite ainda nao liberado pela portaria nunca passa (nem dentro do prazo)
-        if (c.getStatus() == StatusConvite.PENDENTE_APROVACAO && c.statusEfetivo(agora) != StatusConvite.EXPIRADO) {
-            return Resultado.negado(Motivo.PENDENTE_APROVACAO, c);
+        Motivo estado = switch (convite.statusEfetivo(agora)) {
+            case PENDENTE_APROVACAO -> Motivo.PENDENTE_APROVACAO;
+            case RECUSADO -> Motivo.RECUSADO;
+            case CANCELADO -> Motivo.CANCELADO;
+            case UTILIZADO -> Motivo.JA_UTILIZADO;
+            case EXPIRADO -> Motivo.EXPIRADO;
+            case ATIVO -> null;
+        };
+        if (estado != null) return Resultado.negado(estado, convite);
+        if (convite.getUsos() >= convite.getUsosMax()) return Resultado.negado(Motivo.JA_UTILIZADO, convite);
+        if (agora.isBefore(convite.getDataInicio())) return Resultado.negado(Motivo.AINDA_NAO_VALIDO, convite);
+        if (!convite.getConvidado().isAtivo() || !convite.getMorador().isAtivo()) {
+            return Resultado.negado(Motivo.USUARIO_INATIVO, convite);
         }
-        if (c.getStatus() == StatusConvite.RECUSADO) return Resultado.negado(Motivo.RECUSADO, c);
-        if (c.getStatus() == StatusConvite.CANCELADO) return Resultado.negado(Motivo.CANCELADO, c);
-        if (c.getStatus() == StatusConvite.UTILIZADO) return Resultado.negado(Motivo.JA_UTILIZADO, c);
-        if (c.statusEfetivo(agora) == StatusConvite.EXPIRADO) return Resultado.negado(Motivo.EXPIRADO, c);
-        if (agora.isBefore(c.getDataInicio())) return Resultado.negado(Motivo.AINDA_NAO_VALIDO, c);
-        if (c.getAmbiente() != null && !c.getAmbiente().getId().equals(ambienteId)) return Resultado.negado(Motivo.AMBIENTE_NAO_AUTORIZADO, c);
+        Ambiente ambiente = ambienteId == null ? null : ambientes.findById(ambienteId).orElse(null);
+        if (ambiente == null || !ambiente.isAtivo()) return Resultado.negado(Motivo.AMBIENTE_INATIVO, convite);
+        if (convite.getAmbiente() != null && !convite.getAmbiente().getId().equals(ambienteId)) {
+            return Resultado.negado(Motivo.AMBIENTE_NAO_AUTORIZADO, convite);
+        }
 
-        c.registrarUso();
-        return new Resultado(true, null, c, c.getConvidado());
+        // O lock pessimista da consulta permanece ate o registro de acesso ser persistido.
+        convite.registrarUso();
+        return new Resultado(true, null, convite, convite.getConvidado());
     }
 }

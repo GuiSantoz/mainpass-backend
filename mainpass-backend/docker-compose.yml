@@ -6,15 +6,18 @@ services:
     environment:
       MYSQL_DATABASE: ${DB_NAME:-acesso_qrcode}
       MYSQL_USER: ${DB_USER:-acesso}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-acesso123}
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root123}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no .env}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Defina DB_ROOT_PASSWORD no .env}
       TZ: UTC
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     volumes:
       - db_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "mysqladmin ping -h localhost -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$$MYSQL_PASSWORD" mysql -h 127.0.0.1 -u "$$MYSQL_USER" -D "$$MYSQL_DATABASE" -e 'SELECT 1' >/dev/null 2>&1
       interval: 10s
       timeout: 5s
       retries: 15
@@ -28,14 +31,23 @@ services:
       db:
         condition: service_healthy
     environment:
-      SPRING_PROFILES_ACTIVE: dev
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-prod}
       DB_URL: jdbc:mysql://db:3306/${DB_NAME:-acesso_qrcode}?useSSL=false&allowPublicKeyRetrieval=true
       DB_USER: ${DB_USER:-acesso}
-      DB_PASSWORD: ${DB_PASSWORD:-acesso123}
-      JWT_SECRET: ${JWT_SECRET:-troque-este-segredo-local-com-pelo-menos-32-caracteres}
-      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no .env}
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET no .env}
+      MAINPASS_CONVITE_TOKEN_SECRET: ${MAINPASS_CONVITE_TOKEN_SECRET:?Defina MAINPASS_CONVITE_TOKEN_SECRET no .env}
+      JWT_EXPIRATION_MINUTES: ${JWT_EXPIRATION_MINUTES:-60}
+      QRCODE_EXPIRATION_MINUTES: ${QRCODE_EXPIRATION_MINUTES:-15}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://localhost:4173}
+      PORTEIRO_SEED_ENABLED: ${PORTEIRO_SEED_ENABLED:-false}
+      PORTEIRO_EMAIL: ${PORTEIRO_EMAIL:-}
+      PORTEIRO_CPF: ${PORTEIRO_CPF:-}
+      PORTEIRO_SENHA: ${PORTEIRO_SENHA:-}
+      PORTEIRO_NOME: ${PORTEIRO_NOME:-Portaria MainPass}
+      PORTEIRO_TELEFONE: ${PORTEIRO_TELEFONE:-}
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
 
 volumes:
   db_data:

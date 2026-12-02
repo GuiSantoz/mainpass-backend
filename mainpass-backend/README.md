@@ -1,120 +1,68 @@
-# MainPass — API de controle de acesso por QR Code
+# MainPass — Backend
 
-Backend do TCC para controle de acesso por convites digitais/QR Code. Implementado com Java 21, Spring Boot 4, Spring Security, JWT, Spring Data JPA, MySQL 8.4, Flyway e ZXing.
+API REST para controle de acesso com convites digitais e QR Code. Java 21, Spring Boot 4.1.1, Maven, Spring Security/JWT, MySQL 8.4 e Flyway.
 
-## Requisitos
+## Desenvolvimento local (Windows)
 
-- Java 21 e Maven 3.9+ para executar localmente; ou
-- Docker Desktop com Docker Compose para executar API e banco em conjunto.
+Abra a pasta que contém o `pom.xml` no IntelliJ, configure JDK 21 e use Maven 3.9+. Inicie um MySQL acessível. Se já houver um banco do MainPass, faça backup antes de migrar; não apague o volume ou as migrations.
 
-## Opção A — executar tudo com Docker (mais simples)
+Teste a conexão com as credenciais existentes:
 
-1. Copie `.env.example` para `.env` e altere os segredos antes de qualquer uso fora do ambiente local.
-2. Na pasta do projeto, execute:
-
-   ```bash
-   docker compose up --build -d
-   docker compose ps
-   ```
-
-3. API: http://localhost:8080
-4. Swagger: http://localhost:8080/swagger-ui/index.html
-5. Saúde: http://localhost:8080/actuator/health
-
-Para acompanhar a inicialização: `docker compose logs -f api`.
-Para parar: `docker compose down`. Para apagar também o banco local: `docker compose down -v` (ATENÇÃO: apaga os dados).
-
-## Opção B — executar pelo terminal/IDE
-
-1. Inicie apenas o MySQL: `docker compose up -d db`.
-2. Garanta Java 21 e Maven 3.9+ instalados.
-3. Execute `mvn spring-boot:run` na pasta que contém `pom.xml`.
-4. Para gerar o JAR: `mvn clean package`; execute com `java -jar target/acesso-qrcode-0.0.1-SNAPSHOT.jar`.
-
-O perfil `dev` é o padrão e carrega os dados de demonstração. Se estiver usando IDE, importe o projeto como **Maven Project**, não como Gradle.
-
-## Contas de demonstração (somente desenvolvimento)
-
-| Perfil | E-mail | Senha |
-|---|---|---|
-| ADMIN | admin@acesso.com | admin123 |
-| OPERADOR | operador@acesso.com | operador123 |
-| USUARIO | usuario@acesso.com | usuario123 |
-
-Ambientes de demonstração: `Laboratorio 1` (usuário de teste tem permissão) e `Auditorio` (sem permissão).
-
-**Troque/remova essas contas antes de qualquer implantação real.** Não use credenciais de demonstração em produção.
-
-## Fluxo principal
-
-1. O usuário autentica em `POST /api/auth/login` e recebe um JWT.
-2. Com o token, consulta ambientes e gera QR Code em `POST /api/qrcodes`.
-3. A resposta da geração contém `token` e `imagemBase64` (PNG em Base64). O token puro não é armazenado no banco.
-4. O operador autentica e envia o token lido para `POST /api/acessos/validar`.
-5. A API verifica existência, estado, validade, usuário, ambiente e permissão. Um QR Code válido é consumido uma única vez.
-6. Todas as tentativas são registradas, inclusive códigos inexistentes, recusados e autorizados.
-
-## Endpoints
-
-| Método | Rota | Acesso |
-|---|---|---|
-| POST | `/api/auth/login` | Público |
-| GET | `/api/auth/me` | Autenticado |
-| GET/POST/PUT/PATCH | `/api/usuarios` | ADMIN |
-| GET/POST/PUT/PATCH | `/api/ambientes` | Leitura autenticada; escrita ADMIN |
-| GET/POST/DELETE | `/api/permissoes` | ADMIN |
-| POST | `/api/qrcodes` | Autenticado com permissão vigente no ambiente |
-| GET | `/api/qrcodes/meus` | Autenticado |
-| DELETE | `/api/qrcodes/{id}` | Dono do QR ou ADMIN |
-| POST | `/api/acessos/validar` | OPERADOR ou ADMIN |
-| GET | `/api/acessos` | OPERADOR ou ADMIN |
-
-Use o botão **Authorize** do Swagger e informe `Bearer <JWT>` (ou apenas o token, conforme a interface do Swagger).
-
-### Exemplos de requisição
-
-Login:
-
-```json
-{"email":"usuario@acesso.com","senha":"usuario123"}
+```powershell
+mysql -h localhost -P 3306 -u acesso -p
 ```
 
-Gerar QR Code:
+O schema padrão é `acesso_qrcode`. Se estiver usando outro, ajuste `DB_URL` ou `DB_NAME` (Docker). Utilize um usuário próprio para a aplicação; ele precisa das permissões necessárias às migrations do Flyway e ao CRUD nesse schema. O usuário e a senha devem corresponder ao servidor real.
 
-```json
-{"ambienteId":1}
+Configure as variáveis no IntelliJ (Run > Edit Configurations > Environment variables) ou na mesma sessão do PowerShell que executará o Maven:
+
+- `DB_USER`: usuário real; `DB_USERNAME` é aceito apenas por compatibilidade.
+- `DB_PASSWORD`: senha real (não publique).
+- `DB_URL`: opcional para banco local padrão.
+- `JWT_SECRET` e `MAINPASS_CONVITE_TOKEN_SECRET`: segredos independentes com pelo menos 32 bytes.
+- `SPRING_PROFILES_ACTIVE=dev`: somente em banco de demonstração, para carregar `db/dev`.
+- `CORS_ORIGINS`: origens do frontend, por padrão localhost nas portas 5173 e 4173.
+
+O arquivo `.env` não é carregado automaticamente pelo Spring Boot ao executar `mvn spring-boot:run`. Use as variáveis reais do processo. O Docker Compose lê `.env` e injeta as variáveis no container.
+
+```powershell
+mvn clean test
+mvn spring-boot:run
 ```
 
-Validar na portaria:
+API: http://localhost:8080 | Swagger: http://localhost:8080/swagger-ui/index.html | Saúde: http://localhost:8080/actuator/health
 
-```json
-{"token":"TOKEN_LIDO_DO_QR","ambienteId":1}
+## Docker Compose (alternativa)
+
+```powershell
+Copy-Item .env.example .env
+# Edite .env antes de executar o comando a seguir.
+docker compose up --build -d
+docker compose ps
+docker compose logs -f api
 ```
 
-A resposta da validação informa `AUTORIZADO`, `RECUSADO` ou `CODIGO_INVALIDO`, além do motivo quando aplicável.
+Se houver MySQL local ocupando a porta 3306, use apenas um servidor ou ajuste os mapeamentos e a configuração correspondente. `DB_USER` não deve ser `root` no Compose. Alterar as variáveis de inicialização não altera senhas de um volume MySQL já criado. Ajuste as credenciais no banco existente sem remover os dados.
 
-## Configuração
+## Perfis e segurança
 
-As variáveis podem ser definidas no `.env` (Docker) ou no ambiente do sistema:
+Cadastro público cria CONVIDADO. USUARIO é morador; OPERADOR é portaria; ADMIN é administrador. A API exige autorização do servidor. O perfil padrão não carrega dados de demonstração. Use dev explicitamente apenas com banco separado de desenvolvimento. O seeder de porteiro exige perfil dev, `PORTEIRO_SEED_ENABLED=true` e dados de configuração, e não redefine senha/perfil de conta existente. Contas de demonstração antigas precisam ser desativadas ou ter suas credenciais alteradas antes de qualquer publicação; o código não as remove. Não misture o banco de dev com o de produção. Segredos existentes devem ser preservados na implantação se ainda forem confiáveis: trocar o segredo JWT encerra sessões; trocar o segredo de convite invalida QR Codes emitidos. Se foram publicados, rotacione-os e reemita os convites.
 
-- `DB_URL`, `DB_USER`, `DB_PASSWORD`
-- `JWT_SECRET` (mínimo de 32 bytes), `JWT_EXPIRATION_MINUTES`
-- `QRCODE_EXPIRATION_MINUTES`
-- `CORS_ORIGINS` (origem do frontend, por padrão `http://localhost:5173`)
-- `SPRING_PROFILES_ACTIVE` (`dev` por padrão)
+## Fluxo e rotas principais
+
+- `POST /api/auth/login` e `POST /api/auth/cadastro`.
+- `GET /api/me` e `POST /api/auth/refresh`.
+- `/api/morador/convidados`, `/api/morador/solicitacoes`, `/api/morador/convites`.
+- `/api/convidado/qrcodes`, `/api/convidado/entradas`, `/api/convidado/solicitacoes`.
+- `/api/portaria/convites/pendentes`, `/api/portaria/convites/{id}/aprovar` e `/recusar`.
+- `POST /api/acessos/validar`: operador/admin autenticado, corpo `{"token":"...","ambienteId":1}` (ID de ambiente ativo real). O service encaminha tokens MPC ao validador de convite; os demais ao validador convencional. Resposta: `resultado`, `motivo`, `nomeUsuario`.
+- `GET /api/acessos`: histórico; filtro `resultado=AUTORIZADO`, `RECUSADO` ou `CODIGO_INVALIDO`.
+- `/api/chamados` e rotas de chat de morador/convidado.
 
 ## Estrutura
 
-- `auth`: login, emissão e validação JWT
-- `usuario`: usuários, perfis e status
-- `ambiente`: ambientes controlados
-- `permissao`: concessão e vigência de permissões
-- `qrcode`: geração, listagem e revogação
-- `registro`: validação de acesso e histórico
-- `common`: tratamento padronizado de erros e utilitários
-- `db/migration`: schema versionado pelo Flyway
-- `db/dev`: dados de demonstração exclusivos do perfil dev
+`src/main/java/br/mainpass/acesso` organiza controllers, services, entidades, DTOs e repositories por domínio. `src/main/resources/db/migration` contém V1–V11; não edite migrations já aplicadas. `src/test/java` contém testes unitários. `PATCHES.md` é histórico e pode descrever pendências já corrigidas neste pacote; use este README e o Swagger como referência atual.
 
-## Limitações e próximos passos
+## Limites e validação
 
-Este ZIP contém a API/backend. A interface web ou aplicativo Android, leitura da câmera, telas e integração visual não estão incluídos neste pacote. A leitura da câmera deve extrair o token do QR e enviá-lo ao endpoint de validação. Antes de produção, adicionar HTTPS, gestão segura de segredos, política de backup, rate limiting, auditoria administrativa e testes de integração com banco real.
+Execute testes reais de MySQL e a leitura do QR no navegador antes de publicar. O pacote não é uma auditoria de produção: HTTPS, backups, rate limiting, gestão de segredos, política LGPD, autorização por condomínio/ambiente e testes de concorrência ainda precisam ser avaliados. `ddl-auto=validate` pode revelar divergências preexistentes; corrija por novas migrations, não com `ddl-auto=update` ou `flyway clean`.
