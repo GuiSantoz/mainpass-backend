@@ -6,13 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="5733dc10-3657-4712-b371-8aa87f5d0f9d" name="Changes" comment="correções de segurança e boas práticas">
       <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/.env.example" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/pom.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mainpass-backend/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/AcessoApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/AcessoApplication.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,6 +45,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.AcessoApplication.executor": "Run",
+    "Application.MainPass Backend.executor": "Run",
     "Application.MainPass.executor": "Run",
     "Application.Unnamed.executor": "Run",
     "Maven.acesso-qrcode [clean,test].executor": "Run",
@@ -73,14 +70,32 @@
   }
 }]]></component>
   <component name="RunManager">
-    <configuration name="MainPass" type="Application" factoryName="Application">
+    <configuration name="MainPass Backend" type="Application" factoryName="Application">
       <option name="ALTERNATIVE_JRE_PATH" value="21" />
-      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
       <envs>
         <env name="DB_USER" value="root DB_PASSWORD=senaisp JWT_SECRET=Npf7lszYc6R0mexM9UtvvVtvhQwmPyZ+8apDfwhD5ibx8sw/6NznwPBMG194OhHX  MAINPASS_CONVITE_TOKEN_SECRET=96hjRfxw8h6nBnKmWK+0nCLZR/rH4Ov4x7RfcSxtHpyo/HYe9FOg5kwecodo0ltZ SPRING_PROFILES_ACTIVE=dev" />
       </envs>
       <option name="MAIN_CLASS_NAME" value="sun.jvm.hotspot.ui.AnnotatedMemoryPanel" />
       <module name="mainpass-backend" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/mainpass-backend" />
+      <extension name="net.ashald.envfile">
+        <option name="IS_ENABLED" value="false" />
+        <option name="IS_SUBST" value="false" />
+        <option name="IS_PATH_MACRO_SUPPORTED" value="false" />
+        <option name="IS_IGNORE_MISSING_FILES" value="false" />
+        <option name="IS_ENABLE_EXPERIMENTAL_INTEGRATIONS" value="false" />
+        <ENTRIES>
+          <ENTRY IS_ENABLED="true" PARSER="runconfig" IS_EXECUTABLE="false" />
+        </ENTRIES>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration default="true" type="Application" factoryName="Application">
+      <option name="MAIN_CLASS_NAME" value="br.mainpass.acesso.AcessoApplication" />
+      <module name="mainpass-backend" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/mainpass-backend" />
       <extension name="net.ashald.envfile">
         <option name="IS_ENABLED" value="false" />
         <option name="IS_SUBST" value="false" />
@@ -104,6 +119,23 @@
       <option name="presentableId" value="Default" />
       <updated>1796231234189</updated>
     </task>
+    <task id="LOCAL-00001" summary="correções de segurança e boas práticas">
+      <option name="closed" value="true" />
+      <created>1796340688240</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796340688240</updated>
+    </task>
+    <task id="LOCAL-00002" summary="correções de segurança e boas práticas">
+      <option name="closed" value="true" />
+      <created>1796340699622</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796340699622</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
