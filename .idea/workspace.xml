@@ -4,23 +4,14 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5733dc10-3657-4712-b371-8aa87f5d0f9d" name="Changes" comment="versão corrigida">
-      <change afterPath="$PROJECT_DIR$/.idea/dataSources.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/mainpass-backend.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/mainpass-backend.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/.env.example" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/.env.example" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/.gitignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/README.md" afterDir="false" />
+    <list default="true" id="5733dc10-3657-4712-b371-8aa87f5d0f9d" name="Changes" comment="correções de segurança e boas práticas">
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mainpass-backend/.env.example" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mainpass-backend/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/Dockerfile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mainpass-backend/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/docker-compose.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/config/PorteiroSeeder.java" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/config/PorteiroSeeder.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/convite/Convite.java" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/convite/Convite.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/convite/ConviteAcessoService.java" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/convite/ConviteAcessoService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/convite/ConviteValidacaoService.java" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/convite/ConviteValidacaoService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/registro/MotivoRecusa.java" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/registro/MotivoRecusa.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/registro/RegistroAcessoRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/registro/RegistroAcessoRepository.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/registro/RegistroAcessoService.java" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/registro/RegistroAcessoService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/registro/dto/ValidarAcessoRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/src/main/java/br/mainpass/acesso/registro/dto/ValidarAcessoRequest.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/mainpass-backend/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/src/main/resources/application-dev.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mainpass-backend/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/pom.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/mainpass-backend/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/mainpass-backend/src/main/resources/application.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -31,22 +22,25 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "GuiSantoz"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;GuiSantoz&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/GuiSantoz/mainpass-backend.git",
-    "accountId": "02f2b1b9-d66f-41a0-b032-7786b596427f"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/GuiSantoz/mainpass-backend.git&quot;,
+    &quot;accountId&quot;: &quot;dbb87da6-f272-4a60-91b4-a93b8e644afc&quot;
   }
-}]]></component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 2
-}]]></component>
+}</component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 2
+}</component>
   <component name="ProjectId" id="3MvVsEyIWHCx3HfJW8KRFYc3Rsl" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -54,25 +48,53 @@
   </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
+    "Application.AcessoApplication.executor": "Run",
+    "Application.MainPass.executor": "Run",
+    "Application.Unnamed.executor": "Run",
+    "Maven.acesso-qrcode [clean,test].executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "Spring Boot.AcessoApplication.executor": "Run",
     "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
     "kotlin-language-version-configured": "true",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "org.jetbrains.plugins.github.ui.GithubSettingsConfigurable"
+    "project.structure.last.edited": "Project",
+    "project.structure.proportion": "0.0",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "AndroidSdkUpdater",
+    "to.speed.mode.migration.done": "true"
   }
 }]]></component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-jdk-30f59d01ecdd-a203e0a19954-intellij.indexing.shared.core-IU-262.10968.63" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.10968.63" />
-      </set>
-    </attachedChunks>
+  <component name="RunManager">
+    <configuration name="MainPass" type="Application" factoryName="Application">
+      <option name="ALTERNATIVE_JRE_PATH" value="21" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <envs>
+        <env name="DB_USER" value="root DB_PASSWORD=senaisp JWT_SECRET=Npf7lszYc6R0mexM9UtvvVtvhQwmPyZ+8apDfwhD5ibx8sw/6NznwPBMG194OhHX  MAINPASS_CONVITE_TOKEN_SECRET=96hjRfxw8h6nBnKmWK+0nCLZR/rH4Ov4x7RfcSxtHpyo/HYe9FOg5kwecodo0ltZ SPRING_PROFILES_ACTIVE=dev" />
+      </envs>
+      <option name="MAIN_CLASS_NAME" value="sun.jvm.hotspot.ui.AnnotatedMemoryPanel" />
+      <module name="mainpass-backend" />
+      <extension name="net.ashald.envfile">
+        <option name="IS_ENABLED" value="false" />
+        <option name="IS_SUBST" value="false" />
+        <option name="IS_PATH_MACRO_SUPPORTED" value="false" />
+        <option name="IS_IGNORE_MISSING_FILES" value="false" />
+        <option name="IS_ENABLE_EXPERIMENTAL_INTEGRATIONS" value="false" />
+        <ENTRIES>
+          <ENTRY IS_ENABLED="true" PARSER="runconfig" IS_EXECUTABLE="false" />
+        </ENTRIES>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
@@ -89,7 +111,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="versão corrigida" />
-    <option name="LAST_COMMIT_MESSAGE" value="versão corrigida" />
+    <MESSAGE value="correções de segurança e boas práticas" />
+    <option name="LAST_COMMIT_MESSAGE" value="correções de segurança e boas práticas" />
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
