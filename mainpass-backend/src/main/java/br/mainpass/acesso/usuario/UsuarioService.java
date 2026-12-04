@@ -8,6 +8,9 @@ import br.mainpass.acesso.common.exception.BusinessException;
 import br.mainpass.acesso.common.exception.ResourceNotFoundException;
 import br.mainpass.acesso.usuario.dto.UsuarioRequest;
 import br.mainpass.acesso.usuario.dto.UsuarioResponse;
+import br.mainpass.acesso.usuario.dto.MoradorCadastroRequest;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 
 @Service
 public class UsuarioService {
@@ -83,5 +86,67 @@ public class UsuarioService {
         if (valor == null) return null;
         String trimmed = valor.trim();
         return trimmed.isEmpty() ? null : trimmed;
+    }
+
+    @Transactional
+    public UsuarioResponse cadastrarMorador(
+            MoradorCadastroRequest req) {
+
+        String email = req.email().trim()
+                .toLowerCase(Locale.ROOT);
+
+        String cpf = req.cpf().replaceAll("\\D", "");
+
+        String cpfFormatado =
+                cpf.substring(0, 3) + "." +
+                        cpf.substring(3, 6) + "." +
+                        cpf.substring(6, 9) + "-" +
+                        cpf.substring(9);
+
+        if (repository.existsByEmail(email)) {
+            throw BusinessException.conflict(
+                    "EMAIL_DUPLICADO",
+                    "E-mail já cadastrado."
+            );
+        }
+
+        if (repository.existsByCpf(cpf)
+                || repository.existsByCpf(cpfFormatado)) {
+            throw BusinessException.conflict(
+                    "CPF_DUPLICADO",
+                    "CPF já cadastrado."
+            );
+        }
+
+        if (req.senha().length() < 12
+                || req.senha().getBytes(StandardCharsets.UTF_8).length > 72) {
+
+            throw BusinessException.badRequest(
+                    "SENHA_INVALIDA",
+                    "Informe uma senha de 12 caracteres ou mais, respeitando o limite de 72 bytes."
+            );
+        }
+
+        Usuario usuario = new Usuario();
+
+        usuario.setNome(req.nome().trim());
+        usuario.setEmail(email);
+        usuario.setCpf(cpf);
+        usuario.setTelefone(
+                req.telefone().replaceAll("\\D", "")
+        );
+        usuario.setBloco(req.bloco().trim());
+        usuario.setUnidade(req.unidade().trim());
+
+        usuario.setSenhaHash(encoder.encode(req.senha()));
+
+        // O perfil nunca é escolhido pelo frontend.
+        usuario.setPerfil(Perfil.USUARIO);
+
+        usuario.setAtivo(Boolean.TRUE.equals(req.ativo()));
+
+        return UsuarioResponse.from(
+                repository.saveAndFlush(usuario)
+        );
     }
 }

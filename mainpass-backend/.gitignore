@@ -1,9 +1,25 @@
-target/
+
+# Variáveis de ambiente
 .env
 .env.*
 !.env.example
+
+# IDE
 .idea/
-*.iml
 .vscode/
-.DS_Store
-HELP.md
+*.iml
+
+# Dependências e builds
+node_modules/
+dist/
+target/
+
+# Backups e arquivos temporários
+*.bak
+*.log
+*.sql
+*.zip
+*.tar
+*.jks
+*.pem
+*.key
